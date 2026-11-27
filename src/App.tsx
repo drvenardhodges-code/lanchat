@@ -2,7 +2,7 @@ import { Fragment, useEffect, useMemo, useRef, useState, type FormEvent, type To
 import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
 import {
   ArrowLeft, ArrowUpRight, Check, CheckCheck, CircleHelp, Info,
-  MessageCircle, Paperclip, Phone, Plus, Search, Send, Settings2, Crown,
+  MessageCircle, Paperclip, Phone, Plus, Search, Send, Settings2, Crown, Camera, UserPlus,
   ShieldCheck, Smile, Sparkles, X, CircleDot, UserRound, Ban, Flag, Trash2, MoreVertical, Star,
 } from 'lucide-react';
 import { Avatar } from './components/Avatar';
@@ -514,6 +514,8 @@ function App() {
           </button>
         </nav>
       )}
+      {mobileList && mobileTab === 'chats' && !showProfile && <button className="mobile-floating-action chat-floating-action" type="button" onClick={() => setShowNewChat(true)} aria-label="Add people / new chat"><UserPlus size={25} strokeWidth={2.2} /></button>}
+      {mobileList && mobileTab === 'status' && !showProfile && <button className="mobile-floating-action status-floating-action" type="button" onClick={() => document.querySelector<HTMLButtonElement>('.story-add-circle')?.click()} aria-label="Add status"><Camera size={25} strokeWidth={2.2} /><Plus className="fab-plus" size={15} /></button>}
       {showNewChat && <NewChatDialog onClose={() => setShowNewChat(false)} onStart={handleNewChat} demoMode={demoMode} contacts={demoUsers} />}
       {showProfile && <ProfileDialog profile={profile} onClose={() => { setShowProfile(false); setMobileTab('chats'); }} onSave={handleSaveProfile} onSignOut={firebaseUser ? handleSignOut : undefined} busy={busy} />}
       {notice && <div className="toast" role="status"><span className="toast-check"><Check size={14} /></span>{notice}<button type="button" aria-label="Dismiss" onClick={() => setNotice('')}><X size={15} /></button></div>}
