@@ -515,7 +515,7 @@ function App() {
         </nav>
       )}
       {mobileList && mobileTab === 'chats' && !showProfile && <button className="mobile-floating-action chat-floating-action" type="button" onClick={() => setShowNewChat(true)} aria-label="Add people / new chat"><UserPlus size={25} strokeWidth={2.2} /></button>}
-      {mobileList && mobileTab === 'status' && !showProfile && <button className="mobile-floating-action status-floating-action" type="button" onClick={() => document.querySelector<HTMLButtonElement>('.story-add-circle')?.click()} aria-label="Add status"><Camera size={25} strokeWidth={2.2} /><Plus className="fab-plus" size={15} /></button>}
+      {mobileList && mobileTab === 'status' && !showProfile && <button className="mobile-floating-action status-floating-action" type="button" onClick={() => document.querySelector<HTMLButtonElement>('.story-card-plus')?.click()} aria-label="Add status"><Camera size={25} strokeWidth={2.2} /><Plus className="fab-plus" size={15} /></button>}
       {showNewChat && <NewChatDialog onClose={() => setShowNewChat(false)} onStart={handleNewChat} demoMode={demoMode} contacts={demoUsers} />}
       {showProfile && <ProfileDialog profile={profile} onClose={() => { setShowProfile(false); setMobileTab('chats'); }} onSave={handleSaveProfile} onSignOut={firebaseUser ? handleSignOut : undefined} busy={busy} />}
       {notice && <div className="toast" role="status"><span className="toast-check"><Check size={14} /></span>{notice}<button type="button" aria-label="Dismiss" onClick={() => setNotice('')}><X size={15} /></button></div>}
