@@ -259,7 +259,7 @@ export function StoriesBar({ user, profile, demoMode, onNotice }: {
       <div className="stories-track">
         <div className="story-card-wrap story-own-card-wrap">
           <button type="button" className="story-card story-card-own" onClick={() => ownGroup ? setViewer({ groupIndex: groups.indexOf(ownGroup), storyIndex: 0 }) : (setError(''), setComposerOpen(true))} aria-label={ownGroup ? 'View my status' : 'Add your status'}>
-            {ownGroup?.stories[ownGroup.stories.length - 1]?.mediaURL && ownGroup.stories[ownGroup.stories.length - 1]?.mediaType === 'image' ? <img className="story-card-media" src={ownGroup.stories[ownGroup.stories.length - 1].mediaURL} alt="" /> : ownGroup?.stories[ownGroup.stories.length - 1]?.mediaType === 'video' ? <video className="story-card-media" src={ownGroup.stories[ownGroup.stories.length - 1].mediaURL} muted playsInline /> : <div className="story-card-placeholder"><Avatar profile={profile} size="lg" /></div>}
+            {ownGroup?.stories[ownGroup.stories.length - 1]?.mediaURL && ownGroup.stories[ownGroup.stories.length - 1]?.mediaType === 'image' ? <img className="story-card-media" src={ownGroup.stories[ownGroup.stories.length - 1].mediaURL} alt="" /> : ownGroup?.stories[ownGroup.stories.length - 1]?.mediaType === 'video' ? <video className="story-card-media" src={ownGroup.stories[ownGroup.stories.length - 1].mediaURL} muted playsInline /> : <div className="story-card-placeholder story-card-empty" />}
             <span className="story-card-profile"><Avatar profile={profile} size="sm" /></span>
             <span className="story-card-name">My status</span>
           </button>
