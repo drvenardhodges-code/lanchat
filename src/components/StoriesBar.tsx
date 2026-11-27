@@ -321,10 +321,10 @@ export function StoriesBar({ user, profile, demoMode, onNotice }: {
             {activeStory.userId === user?.uid ? <>
               <div className="story-owner-metrics">
                 <button type="button" className="story-owner-metric" onClick={() => setEngagementSheet('views')} aria-label={`View story viewers, ${viewers.length}`}>
-                  <span><Eye size={17} /> {viewers.length} views</span>
+                  <span className="story-view-count-label"><Eye size={19} /><strong>{viewers.length}</strong><small>views</small></span>
                 </button>
                 <button type="button" className="story-owner-metric" onClick={() => setEngagementSheet('likes')} aria-label={`View story likes, ${likers.length}`}>
-                  <span><Heart size={17} /> Like</span><strong>{likers.length}</strong>
+                  <span className="story-like-count-label"><Heart size={19} /> Likes</span><strong>{likers.length}</strong>
                 </button>
               </div>
             </> : <div className="story-viewer-actions"><button type="button" className={hasReacted ? 'story-react-button story-reacted' : 'story-react-button'} onClick={() => void toggleReaction()} aria-label={hasReacted ? 'Remove reaction' : 'Like story'}><Heart size={18} fill={hasReacted ? 'currentColor' : 'none'} /> {hasReacted ? 'Liked' : 'Like'}</button>{user && !demoMode && <form className="story-reply-form" onSubmit={submitStoryReply}><input value={storyReply} onChange={(event) => setStoryReply(event.target.value)} maxLength={500} placeholder="Reply to status…" aria-label="Reply to status" /><button type="submit" disabled={!storyReply.trim() || sendingReply} aria-label="Send status reply">{sendingReply ? <LoaderCircle size={17} className="spin" /> : <Send size={17} />}</button></form>}</div>}
