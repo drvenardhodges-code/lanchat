@@ -1543,7 +1543,7 @@ button, input, textarea { -webkit-tap-highlight-color: transparent; }
 .story-card-placeholder>.avatar{width:70px;height:70px;border:3px solid rgba(255,255,255,.85);border-radius:50%}
 .story-card-text-preview{padding:18px 10px;background:linear-gradient(145deg,#6b3ca1,#221735)}
 .story-card-text-preview span{color:white;font-size:13px;font-weight:700;text-align:center;overflow-wrap:anywhere}
-.story-card-plus{position:absolute;z-index:3;bottom:10px;left:10px;display:grid;width:30px;height:30px;place-items:center;border:2px solid var(--surface,#fff);border-radius:50%;color:#fff;background:#18a85e;box-shadow:0 2px 7px rgba(0,0,0,.25);cursor:pointer}
+.story-card-plus{position:absolute;z-index:3;bottom:10px;right:10px;left:auto;display:grid;width:30px;height:30px;place-items:center;border:2px solid var(--surface,#fff);border-radius:50%;color:#fff;background:#18a85e;box-shadow:0 2px 7px rgba(0,0,0,.25);cursor:pointer}
 .mobile-floating-action{position:absolute;z-index:45;right:20px;bottom:calc(76px + env(safe-area-inset-bottom));display:grid;width:60px;height:60px;place-items:center;border:0;border-radius:18px;color:#fff;background:#161616;box-shadow:0 6px 18px rgba(0,0,0,.24);cursor:pointer;transition:transform .16s,box-shadow .16s;-webkit-tap-highlight-color:transparent}
 .mobile-floating-action:active{transform:scale(.94);box-shadow:0 3px 9px rgba(0,0,0,.2)}
 .status-floating-action{bottom:calc(78px + env(safe-area-inset-bottom));}
@@ -1551,3 +1551,9 @@ button, input, textarea { -webkit-tap-highlight-color: transparent; }
 :root[data-theme="light"] .mobile-floating-action{color:#fff;background:#161616}
 @media(max-width:640px){.status-page .stories-section{padding:15px 15px 18px}.status-page .stories-track{flex-direction:row;align-items:flex-start;gap:10px;overflow-x:auto;overflow-y:hidden}.story-card-wrap,.stories-track>.story-card{flex-basis:126px;width:126px;height:206px;min-width:126px;min-height:206px}.story-card-plus{border-color:#fff}}
 @media(min-width:641px){.mobile-floating-action{display:none}}
+
+/* Keep the empty own-status card clear and prevent the plus from covering its label */
+.story-card-empty{background:linear-gradient(180deg,#241833 0%,#16121d 65%,#08080b 100%)}
+.story-card-empty::before{content:none}
+.story-card-wrap .story-card-name{right:48px;left:10px;bottom:13px}
+.story-card-wrap .story-card-plus{right:10px;left:auto;bottom:10px}
