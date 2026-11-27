@@ -257,21 +257,22 @@ export function StoriesBar({ user, profile, demoMode, onNotice }: {
     <section className="stories-section" aria-label="Stories">
       <div className="stories-heading"><span>STORIES</span><span className="stories-expiry"><Clock3 size={11} /> 24 HOURS</span></div>
       <div className="stories-track">
-        <button type="button" className="story-add-circle" onClick={() => { setError(''); setComposerOpen(true); }} aria-label="Add status">
-          <span className="story-add-avatar"><Avatar profile={profile} size="md" /><i><Plus size={14} /></i></span>
-          <span className="story-add-label">Add status</span>
-        </button>
-        {ownGroup && <button type="button" className="story-person story-own-person" onClick={() => setViewer({ groupIndex: groups.indexOf(ownGroup), storyIndex: 0 })} aria-label="View my status">
-          <span className="story-ring"><Avatar profile={profile} size="md" /></span>
-          <span className="story-person-name">My status</span>
-        </button>}
-        {groups.filter((group) => group.userId !== user?.uid).map((group) => (
-          <button type="button" className="story-person" key={group.userId} onClick={() => setViewer({ groupIndex: groups.indexOf(group), storyIndex: 0 })}>
-            <span className="story-ring"><Avatar profile={{ uid: group.userId, name: group.userName, photoURL: group.userPhotoURL, about: '', phoneNumber: '' }} size="md" /></span>
-            <span className="story-person-name">{group.userName.split(' ')[0]}</span>
+        <div className="story-card-wrap story-own-card-wrap">
+          <button type="button" className="story-card story-card-own" onClick={() => ownGroup ? setViewer({ groupIndex: groups.indexOf(ownGroup), storyIndex: 0 }) : (setError(''), setComposerOpen(true))} aria-label={ownGroup ? 'View my status' : 'Add your status'}>
+            {ownGroup?.stories[ownGroup.stories.length - 1]?.mediaURL && ownGroup.stories[ownGroup.stories.length - 1]?.mediaType === 'image' ? <img className="story-card-media" src={ownGroup.stories[ownGroup.stories.length - 1].mediaURL} alt="" /> : ownGroup?.stories[ownGroup.stories.length - 1]?.mediaType === 'video' ? <video className="story-card-media" src={ownGroup.stories[ownGroup.stories.length - 1].mediaURL} muted playsInline /> : <div className="story-card-placeholder"><Avatar profile={profile} size="lg" /></div>}
+            <span className="story-card-profile"><Avatar profile={profile} size="sm" /></span>
+            <span className="story-card-name">My status</span>
           </button>
-        ))}
-
+          <button type="button" className="story-card-plus" onClick={() => { setError(''); setComposerOpen(true); }} aria-label="Create status"><Plus size={18} /></button>
+        </div>
+        {groups.filter((group) => group.userId !== user?.uid).map((group) => {
+          const latest = group.stories[group.stories.length - 1];
+          return <button type="button" className="story-card" key={group.userId} onClick={() => setViewer({ groupIndex: groups.indexOf(group), storyIndex: 0 })} aria-label={'View status from ' + group.userName}>
+            {latest.mediaURL && latest.mediaType === 'image' ? <img className="story-card-media" src={latest.mediaURL} alt="" /> : latest.mediaURL && latest.mediaType === 'video' ? <video className="story-card-media" src={latest.mediaURL} muted playsInline /> : <div className="story-card-placeholder story-card-text-preview"><span>{latest.text || 'A little moment'}</span></div>}
+            <span className="story-card-profile"><Avatar profile={{ uid: group.userId, name: group.userName, photoURL: group.userPhotoURL, about: '', phoneNumber: '' }} size="sm" /></span>
+            <span className="story-card-name">{group.userName.split(' ')[0]}</span>
+          </button>;
+        })}
         {!groups.length && <span className="stories-empty">{demoMode ? 'Connect your account to share stories.' : 'Your friends’ stories will appear here.'}</span>}
       </div>
 
