@@ -420,7 +420,7 @@ function App() {
             <div className="reference-brand"><Crown size={30} strokeWidth={2.4} fill="currentColor" /><h1>LANChat</h1></div>
             <div className="reference-header-actions">
               <button className="reference-icon-button" type="button" aria-label="Search conversations" onClick={() => setShowInboxSearch((value) => !value)}><Search size={19} /></button>
-              <button className="reference-add-button" type="button" onClick={() => setShowNewChat(true)} aria-label="New chat"><Plus size={23} /></button>
+              
             </div>
           </div>
           <div className="inbox-category-tabs" role="tablist" aria-label="Conversation categories">
