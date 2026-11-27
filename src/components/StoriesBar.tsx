@@ -298,7 +298,7 @@ export function StoriesBar({ user, profile, demoMode, onNotice }: {
         <div className="story-viewer">
           <div className="story-progress">{activeGroup.stories.map((item, index) => <span key={item.id} className={index <= viewer.storyIndex ? 'story-progress-done' : ''}><i /></span>)}</div>
           <header className="story-viewer-header">
-            <Avatar profile={{ uid: activeGroup.userId, name: activeGroup.userName, photoURL: activeGroup.userPhotoURL, about: '', phoneNumber: '' }} size="sm" />
+            <span className="story-viewer-avatar-wrap"><Avatar profile={{ uid: activeGroup.userId, name: activeGroup.userName, photoURL: activeGroup.userPhotoURL, about: '', phoneNumber: '' }} size="sm" />{activeStory.userId === user?.uid && <i className="story-viewer-avatar-plus"><Plus size={12} /></i>}</span>
             <div><strong>{activeGroup.userName}</strong><small>{ageLabel(activeStory.createdAt)}</small></div>
             {activeStory.userId === user?.uid && <button type="button" className="story-delete" onClick={() => void removeStory(activeStory)} aria-label="Delete story"><Trash2 size={17} /></button>}
             <button type="button" className="story-close" onClick={() => setViewer(null)} aria-label="Close story"><X size={20} /></button>
