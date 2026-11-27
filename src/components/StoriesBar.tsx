@@ -148,7 +148,7 @@ export function StoriesBar({ user, profile, demoMode, onNotice }: {
       // Record this viewer once, then keep this user's own reaction in sync.
       void setDoc(doc(viewsRef, user.uid), {
         userId: user.uid, userName: profile.name, photoURL: profile.photoURL || '', viewedAt: Timestamp.now(),
-      }, { merge: true }).catch(() => { /* A failed view write should never interrupt viewing a friend's status. */ });
+      }, { merge: true }).catch((error) => { onNotice('Status view failed: ' + (error?.message || 'Check Firestore rules.')); });
       stopMyReaction = onSnapshot(doc(reactionsRef, user.uid), (snapshot) => {
         setHasReacted(snapshot.exists());
       }, () => { /* Keep the status viewer quiet if reaction metadata is unavailable. */ });
