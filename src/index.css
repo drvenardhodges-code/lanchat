@@ -1583,3 +1583,13 @@ button, input, textarea { -webkit-tap-highlight-color: transparent; }
 
 /* Hide redundant header add-chat plus on mobile; use only bottom floating action */
 @media(max-width:640px){.reference-add-button{display:none!important}}
+
+/* Fix owner view/like controls visibility at the bottom of fullscreen status */
+.story-viewer .story-engagement{position:absolute!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-direction:row!important;left:0!important;right:0!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;z-index:15!important;width:100%!important;min-height:76px!important;padding:10px 14px!important;overflow:visible!important;opacity:1!important;visibility:visible!important}
+.story-viewer .story-owner-metrics{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:auto!important;max-width:100%!important}
+.story-viewer .story-owner-metric{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;min-height:54px!important;width:auto!important;min-width:112px!important;padding:12px 18px!important;gap:8px!important;border:0!important;border-radius:999px!important;background:#151b1e!important;color:#fff!important;opacity:1!important;visibility:visible!important}
+.story-viewer .story-owner-metric .story-view-count-label{display:flex!important;align-items:center!important;gap:8px!important;color:#fff!important}
+.story-viewer .story-owner-metric .story-view-count-label strong{font-size:14px!important;color:#fff!important}
+.story-viewer .story-owner-metric .story-view-count-label small{font-size:12px!important;color:#fff!important}
+.story-viewer .story-owner-metric .story-like-count-label{display:flex!important;align-items:center!important;gap:8px!important;color:#fff!important}
+@media(max-width:640px){.story-viewer .story-engagement{bottom:calc(14px + env(safe-area-inset-bottom))!important;padding:8px 14px!important}.story-viewer .story-owner-metric{min-width:108px!important}}
