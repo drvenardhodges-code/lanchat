@@ -1580,3 +1580,6 @@ button, input, textarea { -webkit-tap-highlight-color: transparent; }
 .story-viewer-actions{width:100%;display:flex;gap:8px;align-items:center}
 .story-nav{opacity:.3}
 @media(max-width:640px){.story-viewer-header{top:calc(16px + env(safe-area-inset-top))}.story-viewer-caption{bottom:calc(80px + env(safe-area-inset-bottom))}.story-engagement{bottom:calc(12px + env(safe-area-inset-bottom))}.story-owner-metric{min-width:110px;padding:12px 15px!important}}
+
+/* Hide redundant header add-chat plus on mobile; use only bottom floating action */
+@media(max-width:640px){.reference-add-button{display:none!important}}
