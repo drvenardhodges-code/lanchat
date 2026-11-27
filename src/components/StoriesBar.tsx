@@ -321,7 +321,7 @@ export function StoriesBar({ user, profile, demoMode, onNotice }: {
             {activeStory.userId === user?.uid ? <>
               <div className="story-owner-metrics">
                 <button type="button" className="story-owner-metric" onClick={() => setEngagementSheet('views')} aria-label={`View story viewers, ${viewers.length}`}>
-                  <span><Eye size={17} /> View</span><strong>{viewers.length}</strong>
+                  <span><Eye size={17} /> {viewers.length} views</span>
                 </button>
                 <button type="button" className="story-owner-metric" onClick={() => setEngagementSheet('likes')} aria-label={`View story likes, ${likers.length}`}>
                   <span><Heart size={17} /> Like</span><strong>{likers.length}</strong>
